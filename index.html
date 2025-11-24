@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JING DONG '26 TGT 燃力之旅</title>
+    <style>
+        /* --- 全局设置 --- */
+        :root {
+            --primary-blue: #00C6FF;
+            --primary-dark-blue: #0072FF;
+            --primary-purple: #8a6fe6;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* 移除点击高亮 */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            /* 背景：模拟原图的蓝-白-粉紫 柔和渐变 */
+            background: linear-gradient(160deg, #e0f7fa 0%, #e3f2fd 40%, #fce4ec 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- 漂浮的背景光斑 --- */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            width: 200px;
+            height: 200px;
+            background: #81d4fa;
+            top: -50px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 250px;
+            height: 250px;
+            background: #f8bbd0;
+            bottom: -80px;
+            right: -50px;
+            animation-delay: 1s;
+        }
+
+        .blob-3 {
+            width: 100px;
+            height: 100px;
+            background: #b39ddb;
+            top: 40%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        /* --- 主内容容器 (玻璃拟态) --- */
+        .glass-container {
+            z-index: 1;
+            position: relative;
+            width: 85%;
+            max-width: 450px; /* 限制最大宽度，在桌面端不至于太大 */
+            padding: 30px 20px 20px 20px; /* 调整底部 padding 以适应倒计时 */
+            text-align: center;
+            
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            
+            animation: fadeInUp 0.8s ease-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- 文字排版 --- */
+        .header-text {
+            margin-bottom: 5px;
+        }
+
+        .jd-logo-text {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .sub-text {
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: 500;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px; /* 增加与主标题的距离 */
+        }
+        
+        .prism-icon {
+            width: 0; 
+            height: 0; 
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #e040fb;
+            opacity: 0.7;
+            transform: rotate(15deg);
+        }
+
+        /* --- 燃力之旅 LOGO 样式 --- */
+        .ranli-logo {
+            width: 80%; /* 图片宽度，可根据实际效果调整 */
+            max-width: 300px; /* 限制最大宽度 */
+            height: auto;
+            margin: 10px 0 40px 0; /* 调整图片上下边距 */
+            filter: drop-shadow(0px 8px 10px rgba(0, 0, 0, 0.15)) drop-shadow(0px 0px 5px rgba(0, 198, 255, 0.3)); /* 增加柔和阴影和蓝色辉光 */
+            animation: fadeInLogo 1s ease-out forwards;
+        }
+        
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+
+        /* --- 优化后的动作按钮样式 (霓虹效果保留) --- */
+        .action-btn {
+            position: relative;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-dark-blue));
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.3s;
+            margin-bottom: 25px; /* 与倒计时容器保持距离 */
+            touch-action: manipulation;
+            
+            /* 霓虹光晕效果 */
+            box-shadow: 
+                0 0 10px var(--primary-blue),
+                0 0 20px var(--primary-dark-blue),
+                0 0 40px rgba(0,198,255, 0.4);
+            animation: pulse-shadow 2s infinite alternate;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 15px var(--primary-blue),
+                0 0 30px var(--primary-dark-blue),
+                0 0 60px rgba(0,198,255, 0.6);
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+            background: linear-gradient(90deg, var(--primary-dark-blue), var(--primary-blue));
+            box-shadow: 0 0 5px rgba(0, 198, 255, 0.8);
+            transition: transform 0.1s, background 0.1s;
+        }
+        
+        /* --- 底部加载条与倒计时 (恢复显示) --- */
+        .loader-container {
+            width: 100%;
+            text-align: center;
+            visibility: visible; /* 恢复可见 */
+            height: auto;
+            overflow: visible;
+        }
+
+        .loading-text {
+            color: #777;
+            font-size: 0.9rem; /* 稍微增大字号 */
+            margin-bottom: 8px; /* 稍微增大边距 */
+        }
+
+        .progress-bar-bg {
+            width: 80%;
+            margin: 0 auto;
+            height: 5px; /* 稍微增粗 */
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c6ff, #ff9a9e);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+
+        /* --- 装饰性漂浮几何体 --- */
+        .geo-shape {
+            position: absolute;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+        
+        .cube {
+            width: 30px;
+            height: 30px;
+            top: 20%;
+            left: 10%;
+            transform: rotate(15deg);
+            border-radius: 6px;
+            animation: float 5s infinite reverse;
+        }
+        
+        .sphere {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            bottom: 15%;
+            right: 15%;
+            background: linear-gradient(135deg, rgba(0,198,255,0.4), rgba(255,154,158,0.4));
+            animation: float 7s infinite;
+        }
+
+        /* --- 动画定义 --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse-shadow {
+            0% { 
+                box-shadow: 
+                    0 0 10px var(--primary-blue),
+                    0 0 20px var(--primary-dark-blue);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 15px var(--primary-blue),
+                    0 0 30px var(--primary-dark-blue);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="geo-shape cube"></div>
+    <div class="geo-shape sphere"></div>
+
+    <div class="glass-container">
+        <div class="header-text">
+            <span class="jd-logo-text">JING DONG</span>
+            <div class="sub-text">
+                <span style="font-size: 1.2em; color:var(--primary-purple); font-weight:bold;">'26</span> 
+                Tech Genius Team 
+                <div class="prism-icon"></div>
+            </div>
+        </div>
+
+        <img src="燃力之旅.png" alt="燃力之旅 LOGO" class="ranli-logo">
+
+        <button id="enterBtn" class="action-btn">即刻启程</button>
+
+        <div class="loader-container">
+            <div class="loading-text">即将自动跳转 <span id="countdown">6</span>s</div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 配置项
+        const TOTAL_SECONDS = 6; 
+        
+        // 目标长图路径 (请确保文件名一致)
+        const TARGET_URL = "./main-event-image.png"; 
+
+        let timeLeft = TOTAL_SECONDS;
+        const countdownEl = document.getElementById('countdown');
+        const progressEl = document.getElementById('progress');
+        const enterBtn = document.getElementById('enterBtn');
+        let autoJumpInterval; // 用于存储计时器以便清除
+
+        // 跳转函数
+        function jumpToMain() {
+            // 清除自动跳转计时器，防止重复跳转
+            if (autoJumpInterval) {
+                clearInterval(autoJumpInterval);
+            }
+            window.location.href = TARGET_URL;
+        }
+
+        // 按钮点击事件：主动跳转，并取消自动跳转
+        enterBtn.addEventListener('click', jumpToMain);
+
+        // 自动倒计时逻辑 (恢复显示和计时器)
+        autoJumpInterval = setInterval(() => {
+            // 每次减少 0.1 秒，实现平滑进度条
+            timeLeft -= 0.1; 
+            
+            // 倒数小于0时停止计时并跳转
+            if (timeLeft <= 0) {
+                clearInterval(autoJumpInterval);
+                jumpToMain();
+                return;
+            }
+
+            // 更新 UI
+            // 只显示整数部分
+            countdownEl.textContent = Math.ceil(timeLeft); 
+            // 计算进度百分比
+            const percentage = ((TOTAL_SECONDS - timeLeft) / TOTAL_SECONDS) * 100;
+            progressEl.style.width = percentage + "%";
+
+        }, 100);
+    </script>
+</body>
+</html>
